@@ -1,377 +1,270 @@
 <!doctype html>
-<html lang="fr">
+<html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Concours Prépa 2026 — Compte à rebours</title>
-  <style>
-    :root{
-      --bg-grad-start:#1a237e;
-      --bg-grad-end:#4a148c;
-      --card-bg:rgba(255,255,255,0.10);
-      --card-stroke:rgba(255,255,255,0.15);
-      --text:#ffffff;
-      --muted:rgba(255,255,255,0.75);
-      --shadow:0 10px 30px rgba(0,0,0,0.25);
-      --radius:16px;
-    }
-    *{box-sizing:border-box}
-    html,body{height:100%}
-    body{
-      margin:0;
-      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
-      color:var(--text);
-      background: radial-gradient(1200px 1200px at 80% -10%, #673ab7 0%, transparent 40%),
-                  linear-gradient(135deg,var(--bg-grad-start),var(--bg-grad-end));
-      background-attachment: fixed;
-    }
-    header{
-      padding: 40px 20px 10px;
-      text-align:center;
-    }
-    h1{
-      margin:0 0 8px;
-      font-size: clamp(28px, 4vw, 44px);
-      letter-spacing:0.2px;
-    }
-    .subtitle{
-      margin:0 auto;
-      max-width: 900px;
-      color: var(--muted);
-      font-size: clamp(14px, 2.2vw, 18px);
-    }
-    main{
-      padding: 20px;
-      max-width: 1100px;
-      margin: 0 auto 60px;
-    }
-    .grid{
-      display:grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
-    }
-    @media (max-width: 980px){
-      .grid{grid-template-columns: repeat(2, 1fr);}
-    }
-    @media (max-width: 640px){
-      .grid{grid-template-columns: 1fr;}
-    }
-
-    .card{
-      position:relative;
-      border-radius: var(--radius);
-      padding: 18px;
-      background: var(--card-bg);
-      box-shadow: var(--shadow);
-      border: 1px solid var(--card-stroke);
-      overflow:hidden;
-      isolation:isolate;
-      transition: transform .2s ease, box-shadow .2s ease;
-      backdrop-filter: blur(6px);
-    }
-    .card:hover{ transform: translateY(-2px); box-shadow: 0 14px 34px rgba(0,0,0,0.28); }
-
-    .card-accent{
-      position:absolute; inset:0; z-index:-1; opacity:0.85;
-      background: linear-gradient(135deg, var(--c1), var(--c2));
-      filter: blur(24px);
-      transform: scale(1.15);
-    }
-
-    .card-head{
-      display:flex; align-items:baseline; justify-content:space-between; gap:10px; flex-wrap:wrap;
-      margin-bottom: 8px;
-    }
-    .card-title{ font-weight:700; font-size: clamp(16px, 2.2vw, 20px); }
-    .card-type{ color: var(--muted); font-size: 14px; }
-
-    .dates{ color: #e0e0ff; font-size: 14px; margin-bottom: 8px; }
-
-    .countdown{
-      display:flex; gap:10px; align-items:stretch; margin: 10px 0 12px;
-    }
-    .cd-box{
-      flex:1; min-width:72px;
-      background: rgba(0,0,0,0.15); border: 1px solid rgba(255,255,255,0.18);
-      border-radius:12px; text-align:center; padding:10px 6px;
-    }
-    .cd-num{ font-weight:800; font-size: clamp(18px, 4.5vw, 28px); line-height:1.15; }
-    .cd-lab{ font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing:0.4px; }
-
-    .status{
-      margin-top:4px; font-size: 14px; color: #fff; font-weight:600;
-    }
-    .status.ok{ color:#C8E6C9; }
-    .status.in{ color:#FFF59D; }
-    .status.end{ color:#FFCCBC; }
-
-    .progress{
-      height:8px; background: rgba(255,255,255,0.18);
-      border-radius:999px; overflow:hidden; border:1px solid rgba(255,255,255,0.22);
-    }
-    .progress > span{
-      display:block; height:100%;
-      width:0%;
-      background: linear-gradient(90deg, rgba(255,255,255,0.85), rgba(255,255,255,0.55));
-      transition: width 0.8s cubic-bezier(.2,.7,.2,1);
-    }
-
-    section h2{
-      margin: 28px 6px 12px;
-      font-size: clamp(18px, 2.4vw, 22px);
-      letter-spacing:0.2px;
-    }
-
-    /* Schools grid */
-    .schools-grid{
-      display:grid;
-      grid-template-columns: repeat(4, minmax(0,1fr));
-      gap: 12px;
-    }
-    @media (max-width: 1024px){
-      .schools-grid{ grid-template-columns: repeat(3, minmax(0,1fr)); }
-    }
-    @media (max-width: 720px){
-      .schools-grid{ grid-template-columns: repeat(2, minmax(0,1fr)); }
-    }
-    @media (max-width: 440px){
-      .schools-grid{ grid-template-columns: 1fr; }
-    }
-    .school-item, .schools-grid a.school-item{
-      display:flex; align-items:center; justify-content:center; text-align:center;
-      padding: 14px 12px;
-      border-radius: 12px;
-      background: rgba(255,255,255,0.10);
-      border: 1px solid rgba(255,255,255,0.18);
-      color: #fff; text-decoration:none;
-      box-shadow: var(--shadow);
-      transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
-      min-height: 60px;
-    }
-    .school-item:hover{
-      transform: translateY(-2px);
-      box-shadow: 0 14px 34px rgba(0,0,0,0.28);
-      background: rgba(255,255,255,0.14);
-    }
-
-    .info{
-      margin-top: 26px;
-      color: var(--muted);
-      font-size: 14px;
-      line-height:1.55;
-      background: rgba(0,0,0,0.15);
-      border: 1px solid rgba(255,255,255,0.18);
-      border-radius: 14px;
-      padding: 14px;
-    }
-  </style>
+  <meta charset="utf-8">
+  <script>document.documentElement.className="js";</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>e-gora: a debate network that ranks calm arguments first</title>
+  <meta name="description" content="e-gora is a European debate network. Its ranking puts calm, well-argued posts above angry ones, and deletes nothing. Hi!ckathon #7, AI and Democracy.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231d6f86'/%3E%3Cpath d='M14 46h36M18 42V26M28 42V26M36 42V26M46 42V26M12 24l20-10 20 10z' stroke='%23fff' stroke-width='4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="site.css">
 </head>
 <body>
-  <header>
-    <h1>Concours Prépa 2026</h1>
-    <p class="subtitle">Compte à rebours en temps réel vers les épreuves écrites et orales des concours X‑ENS‑ESPCI, Mines‑Ponts et Centrale‑Supélec, en heure de Paris.</p>
-  </header>
+<div class="cover" id="cover">
+  <div class="cover-inner">
+    <svg class="cover-logo" viewBox="0 0 64 64" aria-hidden="true"><path d="M14 46h36M18 42V26M28 42V26M36 42V26M46 42V26M12 24l20-10 20 10z"/></svg>
+    <p class="cover-word">e-gora</p>
+    <p class="cover-tag">A debate network that ranks calm arguments first.</p>
+    <input type="range" id="cover-g" class="cover-gauge" min="-100" max="100" step="1" value="0" aria-label="Your position, from fully against (−100) to fully for (+100)">
+    <div class="cover-ends"><span>fully against, −100</span><output id="cover-go" for="cover-g">undecided, 0</output><span>fully for, +100</span></div>
+  </div>
+  <div class="cover-foot">
+    <p>Hi!ckathon #7, AI and Democracy</p>
+    <a href="#overview" class="cover-cue">Scroll down</a>
+  </div>
+</div>
+<div class="cover-spacer" aria-hidden="true"></div>
 
-  <main>
-    <section>
-      <div id="countdown-grid" class="grid" aria-live="polite"></div>
-    </section>
+<header class="topbar" id="topbar">
+  <a class="brand" href="#overview">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M14 46h36M18 42V26M28 42V26M36 42V26M46 42V26M12 24l20-10 20 10z"/></svg>
+    <span>e-gora</span>
+  </a>
+  <p class="where" id="where" aria-hidden="true">Overview</p>
+  <a class="open-demo" href="demo/index.html">Open the demo</a>
+  <div class="progress" aria-hidden="true"><i id="progress"></i></div>
+</header>
 
-    <section>
-      <h2>Écoles</h2>
-      <div class="schools-grid"> 
-        <!-- Votre base (conservée) --> 
-        <a href="https://www.polytechnique.edu" class="school-item" target="_blank" rel="noopener noreferrer"> Polytechnique</a>
-        <div class="school-item">ENS</div>
-        <a href="https://www.minesparis.psl.eu/fr/home/" class="school-item" target="_blank" rel="noopener noreferrer"> Mine Paris</a>
-        <a href="https://ecoledesponts.fr" class="school-item" target="_blank" rel="noopener noreferrer"> Ponts ParisTech</a>
-        <a href="https://www.centralesupelec.fr" class="school-item" target="_blank" rel="noopener noreferrer">CentraleSupeléc</a>
-        <a href="https://www.telecom-paris.fr" class="school-item" target="_blank" rel="noopener noreferrer">Télécom Paris</a>
-        <a href="https://www.ensae.fr" class="school-item" target="_blank" rel="noopener noreferrer">ENSAE Paris</a>
+<nav class="toc" id="toc" aria-label="Sections">
+  <div class="toc-view">
+    <ul id="toc-list">
+      <li><a href="#overview">Overview</a></li>
+      <li><a href="#problem">The problem</a></li>
+      <li><a href="#ranking">How it ranks</a></li>
+      <li><a href="#explore">Try the ranking</a></li>
+      <li><a href="#demogora">Demogora</a></li>
+      <li><a href="#task1">Task 1 model</a></li>
+      <li><a href="#sovereignty">Sovereignty</a></li>
+      <li><a href="#limits">Limits and sources</a></li>
+      <li><a href="#resources">Downloads</a></li>
+    </ul>
+  </div>
+</nav>
 
-        <!-- Ajouts Mines-Ponts -->
-        <a href="https://www.mines-stetienne.fr" class="school-item" target="_blank" rel="noopener noreferrer">Mines Saint‑Étienne</a>
-        <a href="https://www.ensta-paris.fr" class="school-item" target="_blank" rel="noopener noreferrer">ENSTA Paris</a>
-        <a href="https://www.imt-atlantique.fr" class="school-item" target="_blank" rel="noopener noreferrer">IMT Atlantique</a>
-        <a href="https://ensimag.grenoble-inp.fr" class="school-item" target="_blank" rel="noopener noreferrer">Ensimag</a>
-        <a href="https://www.entpe.fr" class="school-item" target="_blank" rel="noopener noreferrer">ENTPE</a>
-        <div class="school-item">ENSAI</div>
+<main id="top">
 
-        <!-- Ajout Centrale Lyon -->
-        <a href="https://www.ec-lyon.fr" class="school-item" target="_blank" rel="noopener noreferrer">Centrale Lyon</a>
+<section class="hero" id="overview">
+  <h1>e-gora ranks the calm argument above the angry post.</h1>
+  <p class="lead">e-gora is a European debate network for laws, amendments and ideas. Nothing is deleted and nobody is silenced. Posts that attack the other side stop being pushed to the top.</p>
+
+  <div class="live" aria-labelledby="live-title">
+    <div class="live-head">
+      <h2 id="live-title">One debate, two sorts</h2>
+      <div class="seg" role="group" aria-label="Sort the posts">
+        <button type="button" data-sort="classic" aria-pressed="true">By engagement</button>
+        <button type="button" data-sort="egora" aria-pressed="false">By e-gora ranking</button>
       </div>
-    </section>
+    </div>
+    <p class="live-q" id="live-q"></p>
+    <ol class="live-list" id="live-list"></ol>
+    <p class="live-sum" id="live-sum" aria-live="polite"></p>
+  </div>
+  <p class="note">Fictional posts from the demo. Pick a sort to see which posts move.</p>
+</section>
 
-    <section class="info">
-      X‑ENS‑ESPCI concerne principalement MP, MPI et PC; Mines‑Ponts couvre MP, MPI, PC, PSI; Centrale‑Supélec ouvre à de nombreuses écoles en MP, MPI, PC, PSI, TSI; bon courage pour la préparation !
-    </section>
-  </main>
 
-  <script>
-    // Utilities: Paris timezone-safe date construction (no external libs)
-    function zonedParisToUTC(year, monthIndex, day, hour = 0, minute = 0, second = 0) {
-      // Create the UTC time with the intended Paris wall-clock components
-      const utcGuess = new Date(Date.UTC(year, monthIndex, day, hour, minute, second));
-      // What time would that UTC moment show in Paris?
-      const asParis = new Date(utcGuess.toLocaleString('en-US', { timeZone: 'Europe/Paris' }));
-      // Difference between UTC and the Paris-rendered instant gives the offset at that date
-      const diff = asParis.getTime() - utcGuess.getTime();
-      // Adjust so that the wall time truly corresponds to Paris local clock
-      return new Date(utcGuess.getTime() - diff);
-    }
+<section id="problem" class="block">
+  <h2>Engagement ranking pays for anger</h2>
+  <p class="prose">Feeds sort by reactions, and anger gets the most reactions. A feed also tends to show people who already agree with you. The result is a public debate that gets louder and less heard.</p>
+  <table class="evidence">
+    <caption class="sr">Evidence on anger and engagement</caption>
+    <tbody>
+      <tr><th scope="row">+67%</th><td>reactions for a post that attacks the political out-group</td><td>Rathje, Van Bavel and van der Linden, PNAS 2021</td></tr>
+      <tr><th scope="row">+20%</th><td>retweets for each moral-emotional word in a political tweet</td><td>Brady et al., PNAS 2017</td></tr>
+      <tr><th scope="row">22% to 40%</th><td>share of emotional speeches in the French National Assembly between 2015 and 2022-24, mostly anger</td><td>Algan, Renault and Subtil 2025, <i>La Fièvre parlementaire</i></td></tr>
+    </tbody>
+  </table>
+  <p class="prose">In December 2024, Romania annulled its presidential election after a TikTok campaign tied to foreign interference lifted a little-known candidate to first place. Networks now shape how democracies decide.</p>
+</section>
 
-    const events = [
-      {
-        name: "X‑ENS‑ESPCI (Polytechnique/ENS)",
-        type: "Épreuves écrites",
-        start: { y: 2026, m: 4, d: 13 },
-        end:   { y: 2026, m: 4, d: 17 },
-        colors: { c1: "#2196F3", c2: "#1976D2" }
-      },
-      {
-        name: "Concours Mines‑Ponts",
-        type: "Épreuves écrites",
-        start: { y: 2026, m: 4, d: 27 },
-        end:   { y: 2026, m: 4, d: 30 },
-        colors: { c1: "#4CAF50", c2: "#388E3C" }
-      },
-      {
-        name: "Concours Centrale‑Supélec",
-        type: "Épreuves écrites",
-        start: { y: 2026, m: 5, d: 4 },
-        end:   { y: 2026, m: 5, d: 7 },
-        colors: { c1: "#9C27B0", c2: "#7B1FA2" }
-      },
-      {
-        name: "Oraux Mines‑Ponts",
-        type: "Épreuves orales",
-        start: { y: 2026, m: 6, d: 22 },
-        end:   { y: 2026, m: 7, d: 17 },
-        colors: { c1: "#FF9800", c2: "#F57C00" }
-      }
-    ];
+<section id="ranking" class="block">
+  <h2>How a post gets ranked</h2>
+  <p class="prose">Each question gets its own feed, called an egora: a law, an amendment, a film. You place yourself on a gauge from −100 (fully against) to +100 (fully for).</p>
+  <ol class="pipeline">
+    <li>
+      <h3>Check the tone</h3>
+      <p>A model reads the valence and arousal of each post. A post far from the calm-to-enthusiastic zone loses weight, down to a floor of 20%. It stays public.</p>
+    </li>
+    <li>
+      <h3>Count the camps that agree</h3>
+      <p>A post rises when people from different camps find it useful. Its score is the approval of the least convinced camp, the idea behind Community Notes on X.</p>
+    </li>
+    <li>
+      <h3>Alternate positions</h3>
+      <p>The top of the feed is built one post at a time so that it covers several positions. After a post for, you see one against or undecided.</p>
+    </li>
+  </ol>
+  <dl class="rules" aria-label="Ranking rules">
+    <div><dt>Relevance</dt><dd>A post's score is its tone weight times its quality. Tone weight runs from 0.2 (far from the calm zone) to 1.0 (inside it). Quality is 50% approval across camps, 30% argumentation, 20% freshness.<span class="eq">(0.2 + 0.8 × tone) × (0.5 × bridging + 0.3 × argumentation + 0.2 × freshness)</span></dd></div>
+    <div><dt>Feed</dt><dd>The top of the feed is picked one post at a time so that it covers different positions on the gauge. Relevance counts for 70% and variety for 30%.</dd></div>
+    <div><dt>Held back</dt><dd>A post is held back only if both its tone weight and its approval across camps are below 0.3. It stays public and stays in the chronological feed.</dd></div>
+  </dl>
+  <p class="prose">Likes are never used. A firm, negative post that several camps find useful is not held back: approval across camps overrides tone. The constants and formulas are in the <a href="files/Egoras_ranking_algorithm.pdf">ranking algorithm</a> and <a href="files/CALCULS.pdf">calculations</a> documents.</p>
+</section>
 
-    const container = document.getElementById('countdown-grid');
+<section id="explore" class="block">
+  <h2>Try the ranking</h2>
 
-    function fmtRange(startUtc, endUtc) {
-      const fmt = new Intl.DateTimeFormat('fr-FR', {
-        timeZone: 'Europe/Paris',
-        day: '2-digit',
-        month: 'long',
-        year: 'numeric'
-      });
-      return `${fmt.format(startUtc)} — ${fmt.format(endUtc)}`;
-    }
+  <div class="tool" id="zone-panel">
+    <h3>Tone map</h3>
+    <p class="prose">Click or drag to set the tone of a post. Inside the dark ellipse the tone counts in full. Outside, the weight falls. Then move the slider to say how many camps find the post useful.</p>
+    <div class="zone-grid">
+      <div class="canvas-wrap">
+        <canvas id="zone-canvas" width="560" height="460" role="img" aria-label="Valence and arousal map with the recommended tone zone"></canvas>
+        <div class="presets" role="group" aria-label="Example posts">
+          <button type="button" data-v="0.55" data-a="0.30" data-b="0.78">Calm argument</button>
+          <button type="button" data-v="0.78" data-a="0.62" data-b="0.60">Enthusiastic post</button>
+          <button type="button" data-v="0.10" data-a="0.92" data-b="0.05">Angry rant</button>
+          <button type="button" data-v="0.30" data-a="0.80" data-b="0.70">Firm but useful disagreement</button>
+        </div>
+      </div>
+      <div class="readout" aria-live="polite">
+        <dl>
+          <div><dt>Valence</dt><dd id="r-v">0.72</dd></div>
+          <div><dt>Arousal</dt><dd id="r-a">0.50</dd></div>
+          <div><dt>Tone zone</dt><dd id="r-z">1.00</dd></div>
+        </dl>
+        <label class="slider">Approved across camps (bridging)
+          <input type="range" id="r-b" min="0" max="100" value="60">
+          <output id="r-bo">0.60</output>
+        </label>
+        <div class="verdict" id="r-verdict"></div>
+        <p class="small" id="r-explain"></p>
+      </div>
+    </div>
+  </div>
 
-    function buildCard(ev) {
-      const startUtc = zonedParisToUTC(ev.start.y, ev.start.m - 1, ev.start.d, 0, 0, 0);
-      const endUtc   = zonedParisToUTC(ev.end.y,   ev.end.m   - 1, ev.end.d,   23, 59, 59);
+  <div class="tool" id="feed-panel">
+    <h3>Same posts, two rankings</h3>
+    <p class="prose">The 37 demo posts, ranked both ways in your browser with the formulas above. Choose a debate and the length of the top list.</p>
+    <div class="controls">
+      <label>Debate
+        <select id="f-egora"></select>
+      </label>
+      <label>Top <output id="f-no">10</output>
+        <input type="range" id="f-n" min="3" max="10" value="10">
+      </label>
+    </div>
+    <table class="metrics" id="f-metrics"></table>
+    <div class="feeds">
+      <div class="feed"><h4>Classic feed <small>sorted by engagement</small></h4><ol id="f-classic"></ol></div>
+      <div class="feed egora"><h4>e-gora feed <small>tone, agreement across camps, alternating positions</small></h4><ol id="f-egora-list"></ol></div>
+    </div>
+    <p class="note" id="f-notboosted"></p>
+    <p class="server-run">On all 37 posts, with the tone model and seeded citizen gauges (5 camps), the top 10 goes from 3 to 5 of 5 opinion camps, from 50% to 0% off-tone posts, and from 0.39 to 0.82 in argumentation.</p>
+    <p class="note">The live figures above differ slightly: the browser uses the demo's hand-written tone values and three positions (for, against, undecided). The posts are fictional, so this shows the mechanism, not real-world impact. That takes an A/B test with users.</p>
+  </div>
+</section>
 
-      const card = document.createElement('div');
-      card.className = 'card';
-      card.style.setProperty('--c1', ev.colors.c1);
-      card.style.setProperty('--c2', ev.colors.c2);
+<section id="demogora" class="block">
+  <h2>Demogora gives deputies a read on each amendment</h2>
+  <div class="split">
+    <div>
+      <p class="prose">Each item on the National Assembly's agenda gets its own debate, amendment by amendment. Deputies, and later mayors, receive three things: how many citizens are for, against or undecided; the strongest argument from each camp; and how heated the debate is.</p>
+      <p class="prose">Before posting, a mirror shows the tone of your draft and suggests a rewrite. It never blocks the post.</p>
+      <p class="prose"><a class="btn" href="demo/index.html">Open the e-gora demo</a></p>
+    </div>
+    <div class="shots">
+      <img src="assets/shot-demogora.png" alt="Demogora screen: amendment 12, citizen synthesis and the tone mirror" loading="lazy">
+      <img src="assets/shot-feed.png" alt="e-gora feed with the panel that explains why a post is shown" loading="lazy">
+    </div>
+  </div>
+  <p class="note">The citizens' split comes from verified pseudonyms. It is a signal, not a representative poll. Demo data is fictional. Loading the Assemblée nationale open data automatically, and covering local councils, are on the roadmap.</p>
+</section>
 
-      const accent = document.createElement('div');
-      accent.className = 'card-accent';
-      card.appendChild(accent);
 
-      const head = document.createElement('div');
-      head.className = 'card-head';
-      head.innerHTML = `
-        <div class="card-title">${ev.name}</div>
-        <div class="card-type">${ev.type}</div>
-      `;
-      card.appendChild(head);
+<section id="task1" class="block">
+  <h2>Task 1: predicting valence and arousal without labels</h2>
+  <p class="prose">We predict the valence and arousal of 372,812 speeches from four parliaments (the French Assemblée and Sénat, the UK Commons, the US Congress). The data contains no target value. The leaderboard scores each target separately, and higher is better.</p>
 
-      const dates = document.createElement('div');
-      dates.className = 'dates';
-      dates.textContent = fmtRange(startUtc, endUtc);
-      card.appendChild(dates);
+  <div class="tool">
+    <div class="controls">
+      <label>Target
+        <select id="t1-target"><option value="v">Valence</option><option value="a">Arousal</option></select>
+      </label>
+    </div>
+    <div id="t1-bars" class="bars" aria-live="polite"></div>
+    <p class="note" id="t1-note"></p>
+  </div>
 
-      const cd = document.createElement('div');
-      cd.className = 'countdown';
-      cd.innerHTML = `
-        <div class="cd-box"><div class="cd-num" data-k="d">--</div><div class="cd-lab">Jours</div></div>
-        <div class="cd-box"><div class="cd-num" data-k="h">--</div><div class="cd-lab">Heures</div></div>
-        <div class="cd-box"><div class="cd-num" data-k="m">--</div><div class="cd-lab">Minutes</div></div>
-        <div class="cd-box"><div class="cd-num" data-k="s">--</div><div class="cd-lab">Secondes</div></div>
-      `;
-      card.appendChild(cd);
+  <div class="split">
+    <div>
+      <h3>Valence: median, word-by-word score and tone markers (0.42)</h3>
+      <p class="prose">The NRC VAD median alone scores 0.32. It ignores context, so “not acceptable” counts as positive, and it equals exactly 0.5 for 45% of speeches. The mean, an L-estimator, a factor model and an autoencoder all rank speeches the same way and score 0.26 to 0.28. We needed new information.</p>
+      <p class="prose">The word-by-word score uses the NRC VAD lexicon (English for the UK and US, a translation for France). Negation flips a word's score. Intensifiers and downtoners such as “very” and “rather” change its weight, as do how extreme and how rare the word is. Short speeches are pulled toward neutral.</p>
+      <p class="prose">Two tone indices come from markers the lexicon misses. One counts cordial markers: thanks, cooperation, polite address, applause, laughter. The other counts conflict markers: confrontation, negative framing, negations, interruptions. Each is turned into a rank-based score inside its own parliament. The final score is rescaled to the spread of the NRC median, so only the order of speeches changes.</p>
+    </div>
+    <div>
+      <h3>Arousal: a teacher index distilled into a TF-IDF student (0.44)</h3>
+      <p class="prose">The NRC arousal median is nearly useless at 0.09. The teacher is a hand-weighted index over six groups of markers: intensity, conflict, exclamations (ranked within each source), formalism and procedure (counted against arousal), interjections, and length.</p>
+      <p class="prose">A ridge regression on TF-IDF unigrams and bigrams then learns the vocabulary that goes with those markers. Expressive punctuation counts as a word, and 500,000 speeches train it. Its strongest positive terms are “!”, problem, crisis and unacceptable. Its strongest negative terms are “la parole est”, amendement and yield. At test time only the text is needed.</p>
+    </div>
+  </div>
+  <p class="note">Context and style carry most of the signal. Limits: without labels, the weights are set by hand and checked only on the leaderboard; the lexicon is translated word by word; the student inherits the teacher's biases. Full method in the <a href="files/Task1_paper.pdf">Task 1 paper</a>.</p>
+</section>
 
-      const status = document.createElement('div');
-      status.className = 'status';
-      status.textContent = 'Calcul...';
-      card.appendChild(status);
+<section id="sovereignty" class="block">
+  <h2>Sovereignty</h2>
+  <p class="prose">Most public debate runs on American platforms, under American law. The Patriot Act and the CLOUD Act let US authorities compel US providers to hand over data they control, even when it is stored in Europe.</p>
+  <p class="prose">e-gora is hosted in Europe under the GDPR and the Digital Services Act, and its ranking rules are public. Accounts are pseudonymous, nothing is profiled, and contextual ads never reach the ranking.</p>
+</section>
 
-      const progress = document.createElement('div');
-      progress.className = 'progress';
-      progress.innerHTML = '<span></span>';
-      card.appendChild(progress);
+<section id="limits" class="block">
+  <h2>Limits and sources</h2>
+  <div class="split">
+    <div>
+      <h3>What the ranking builds on</h3>
+      <ul class="plain">
+        <li>Bridging-based ranking: Ovadya and Thorburn (2023); Community Notes, Wojcik et al. (2022); Polis, Small et al. (2021).</li>
+        <li>Re-ranking for diversity by maximal marginal relevance: Carbonell and Goldstein (1998).</li>
+        <li>Valence and arousal as the two axes of emotion: Russell (1980).</li>
+        <li>High-arousal content spreads further: Berger and Milkman (2012).</li>
+      </ul>
+    </div>
+    <div>
+      <h3>What can go wrong</h3>
+      <ul class="plain">
+        <li>Showing people the other side can backfire (Bail et al., 2018, PNAS). e-gora shows the other side's best-argued post, not its loudest.</li>
+        <li>Cutting echo chambers alone did not reduce polarisation on Facebook (Nyhan et al., 2023, Nature).</li>
+        <li>No feed formula is proven to improve debate. The documentation says which numbers come from papers and which are our choices.</li>
+        <li>The next step is an A/B test with real users.</li>
+      </ul>
+    </div>
+  </div>
+</section>
 
-      return { card, startUtc, endUtc };
-    }
+<section id="resources" class="block">
+  <h2>Downloads and code</h2>
+  <ul class="links">
+    <li><a href="demo/index.html">Live demo</a><span>Feed, Demogora and the tone mirror, with fictional data</span></li>
+    <li><a href="files/Egora_pitch_speech.pdf">Pitch speech</a><span>2 min 30, with the sources behind each claim</span></li>
+    <li><a href="files/Egoras_ranking_algorithm.pdf">Ranking algorithm</a><span>Formulas, constants and results</span></li>
+    <li><a href="files/CALCULS.pdf">All calculations</a><span>With a worked example</span></li>
+    <li><a href="files/Task1_paper.pdf">Task 1 paper</a><span>Valence and arousal without labels</span></li>
+    <li><a href="https://github.com/younes-oudina/hickathon-42-2026">Source code</a><span>Notebook, server and demo on GitHub</span></li>
+  </ul>
+</section>
 
-    const cards = events.map(ev => {
-      const { card, startUtc, endUtc } = buildCard(ev);
-      container.appendChild(card);
-      return { node: card, startUtc, endUtc };
-    });
+<footer>
+  <p>Hi!ckathon #7, AI and Democracy, Hi! PARIS. MIT licence. The source code follows the Hi!ckathon #7 public repository.</p>
+</footer>
 
-    function pad(n){ return n.toString().padStart(2,'0'); }
+</main>
 
-    function tick(){
-      const now = new Date(); // current UTC instant
-      cards.forEach(({ node, startUtc, endUtc }) => {
-        const dEl = node.querySelector('[data-k="d"]');
-        const hEl = node.querySelector('[data-k="h"]');
-        const mEl = node.querySelector('[data-k="m"]');
-        const sEl = node.querySelector('[data-k="s"]');
-        const status = node.querySelector('.status');
-        const bar = node.querySelector('.progress > span');
-
-        if (now < startUtc){
-          const diff = startUtc - now;
-          const sec = Math.floor(diff / 1000) % 60;
-          const min = Math.floor(diff / (1000*60)) % 60;
-          const hrs = Math.floor(diff / (1000*60*60)) % 24;
-          const day = Math.floor(diff / (1000*60*60*24));
-          dEl.textContent = day;
-          hEl.textContent = pad(hrs);
-          mEl.textContent = pad(min);
-          sEl.textContent = pad(sec);
-          status.className = 'status ok';
-          status.textContent = 'À venir';
-          bar.style.width = '0%';
-        } else if (now >= startUtc && now <= endUtc){
-          const diff = endUtc - now;
-          const sec = Math.floor(diff / 1000) % 60;
-          const min = Math.floor(diff / (1000*60)) % 60;
-          const hrs = Math.floor(diff / (1000*60*60)) % 24;
-          const day = Math.floor(diff / (1000*60*60*24));
-          dEl.textContent = day;
-          hEl.textContent = pad(hrs);
-          mEl.textContent = pad(min);
-          sEl.textContent = pad(sec);
-          status.className = 'status in';
-          status.textContent = 'En cours';
-          const span = endUtc - startUtc;
-          const prog = Math.max(0, Math.min(100, ((now - startUtc) / span) * 100));
-          bar.style.width = `${prog}%`;
-        } else {
-          dEl.textContent = '00';
-          hEl.textContent = '00';
-          mEl.textContent = '00';
-          sEl.textContent = '00';
-          status.className = 'status end';
-          status.textContent = 'Terminé';
-          bar.style.width = '100%';
-        }
-      });
-    }
-
-    tick();
-    setInterval(tick, 1000);
-  </script>
+<script src="demo/data.js"></script>
+<script src="site.js"></script>
 </body>
 </html>
